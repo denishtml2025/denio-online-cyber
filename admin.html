@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DENIO TECHNOLOGIES Admin</title>
+<style>
+body{font-family:Arial;background:#f1f4f8;margin:0;color:#17243a}
+header{background:#10213d;color:white;padding:20px}
+main{max-width:1000px;margin:auto;padding:20px}
+.panel,.order{background:white;padding:18px;border-radius:10px;margin:15px 0}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;box-sizing:border-box}
+button{padding:11px 16px;background:#087cf0;color:white;border:0;border-radius:6px;cursor:pointer}
+.order{border-left:5px solid #087cf0}
+small{color:#657187}
+</style>
+</head>
+<body>
+
+<header>
+<h2>DENIO TECHNOLOGIES — Admin</h2>
+<p>Customer orders and service delivery</p>
+</header>
+
+<main>
+<div class="panel" id="loginPanel">
+<h2>Administrator Login</h2>
+<input id="phone" placeholder="Administrator phone">
+<input id="pin" type="password" placeholder="Administrator PIN">
+<button onclick="adminLogin()">Login</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" style="display:none">
+<h2>Customer Orders</h2>
+<button onclick="loadOrders()">Refresh Orders</button>
+<button onclick="logout()">Logout</button>
+<div id="orders"></div>
+</div>
+</main>
+
+<script>
+const API="https://denio-pool-backend-1.onrender.com";
+let token="";
+
+async function adminLogin(){
+  try{
+    const response=await fetch(API+"/api/admin/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        phone:document.getElementById("phone").value,
+        pin:document.getElementById("pin").value
+      })
+    });
+
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.message||"Login failed");
+
+    token=data.adminToken;
+    document.getElementById("loginPanel").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    loadOrders();
+  }catch(error){
+    document.getElementById("loginMessage").textContent=error.message;
+  }
+}
+
+async function loadOrders(){
+  const area=document.getElementById("orders");
+  area.textContent="Loading orders...";
+
+  try{
+    const response=await fetch(API+"/api/cyber/admin/orders",{
+      headers:{Authorization:"Bearer "+token}
+    });
+
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.message||"Could not load orders");
+
+    area.innerHTML="";
+
+    if(!data.orders.length){
+      area.textContent="No orders found.";
+      return;
+    }
+
+    data.orders.forEach(order=>{
+      const card=document.createElement("div");
+      card.className="order";
+
+      const heading=document.createElement("h3");
+      heading.textContent=order.service_title;
+
+      const details=document.createElement("p");
+      details.textContent=
+        "Customer: "+order.customer_name+
+        " | Phone: "+order.phone+
+        " | Amount: KSh "+order.amount+
+        " | Payment: "+order.payment_status+
+        " | Delivery: "+order.order_status;
+
+      const note=document.createElement("textarea");
+      note.placeholder="Delivery note";
+      note.value=order.admin_note||"";
+
+      const status=document.createElement("select");
+      ["RECEIVED","IN_PROGRESS","COMPLETED","CANCELLED"].forEach(value=>{
+        const option=document.createElement("option");
+        option.value=value;
+        option.textContent=value;
+        if(value===order.order_status) option.selected=true;
+        status.appendChild(option);
+      });
+
+      const update=document.createElement("button");
+      update.textContent="Update Order";
+      update.onclick=()=>updateOrder(order.id,status.value,note.value);
+
+      card.append(heading,details);
+
+      if(order.instructions){
+        const instructions=document.createElement("p");
+        instructions.textContent="Instructions: "+order.instructions;
+        card.appendChild(instructions);
+      }
+
+      if(order.file_name){
+        const file=document.createElement("p");
+        file.textContent="Customer attachment: "+order.file_name;
+        card.appendChild(file);
+
+        const download=document.createElement("button");
+        download.textContent="Download Attachment";
+        download.onclick=()=>downloadDocument(order.id);
+        card.appendChild(download);
+      }
+
+      card.append(status,note,update);
+      area.appendChild(card);
+    });
+  }catch(error){
+    area.textContent=error.message;
+  }
+}
+
+async function updateOrder(id,status,note){
+  try{
+    const response=await fetch(API+"/api/cyber/admin/orders/"+id+"/update",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        Authorization:"Bearer "+token
+      },
+      body:JSON.stringify({status,note})
+    });
+
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.message||"Update failed");
+
+    alert(data.message);
+    loadOrders();
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+async function downloadDocument(id){
+  try{
+    const response=await fetch(API+"/api/cyber/admin/orders/"+id+"/document",{
+      headers:{Authorization:"Bearer "+token}
+    });
+
+    if(!response.ok) throw new Error("Document download failed");
+
+    const blob=await response.blob();
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="customer-document";
+    link.click();
+    URL.revokeObjectURL(url);
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+function logout(){
+  token="";
+  document.getElementById("loginPanel").style.display="block";
+  document.getElementById("dashboard").style.display="none";
+}
+</script>
+</body>
+</html>
