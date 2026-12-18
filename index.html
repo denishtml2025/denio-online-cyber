@@ -9,8 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#10213d;color:white;padding:17px 5%;
-display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{background:#10213d;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:21px;font-weight:bold;color:#35d5ff}
 nav{display:flex;gap:5px;flex-wrap:wrap}
 button{border:0;border-radius:7px;padding:12px 17px;font-weight:bold;cursor:pointer}
@@ -19,25 +18,21 @@ nav button{background:transparent;color:white}
 .secondary{background:#e4ecf7;color:#17243a}
 button:disabled{opacity:.5;cursor:not-allowed}
 .container{max-width:1150px;margin:auto;padding:25px 16px}
-.hero{background:linear-gradient(120deg,#10213d,#087cf0);
-color:white;text-align:center;padding:55px 20px;border-radius:15px}
+.hero{background:linear-gradient(120deg,#10213d,#087cf0);color:white;text-align:center;padding:55px 20px;border-radius:15px}
 .hero h1{font-size:34px;margin-bottom:12px}
 .hero p{margin-bottom:22px}
-.panel,.service{background:white;border-radius:12px;padding:21px;
-box-shadow:0 3px 15px #00000010}
+.panel,.service{background:white;border-radius:12px;padding:21px;box-shadow:0 3px 15px #00000010}
 .panel{max-width:550px;margin:25px auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
 .service h3{color:#087cf0;margin-bottom:10px}
 .service p{color:#657187;margin-bottom:12px;line-height:1.5}
 .price{font-size:21px;font-weight:bold;margin:12px 0}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;
-border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
 label{font-weight:bold;font-size:14px}
 .hidden{display:none!important}
-.notice{padding:13px;background:#eaf4ff;border-radius:7px;margin:12px 0}
-.error{background:#ffeded;color:#a40000;padding:13px;border-radius:7px;margin:12px 0}
-.success{background:#e8f8ee;color:#126b32;padding:13px;border-radius:7px;margin:12px 0}
+.notice{padding:13px;background:#eaf4ff;border-radius:7px;margin:12px 0;white-space:pre-line}
+.error{background:#ffeded;color:#a40000;padding:13px;border-radius:7px;margin:12px 0;white-space:pre-line}
+.success{background:#e8f8ee;color:#126b32;padding:13px;border-radius:7px;margin:12px 0;white-space:pre-line}
 footer{background:#10213d;color:white;text-align:center;padding:25px;margin-top:40px}
 a{color:#087cf0}
 small{color:#64748b}
@@ -51,9 +46,7 @@ small{color:#64748b}
 <nav>
 <button onclick="showPage('home')">Home</button>
 <button onclick="showPage('services')">Services</button>
-<button onclick="showPage('track')">Track Order</button>
-<button onclick="showPage('login')">Login</button>
-<button onclick="logout()">Logout</button>
+<button onclick="showPage('track')">Track Payment</button>
 </nav>
 </header>
 
@@ -65,7 +58,6 @@ small{color:#64748b}
 <p>Your trusted online cyber café in Kenya.</p>
 <p>Access online assistance, document services, applications and design services.</p>
 <button class="primary" onclick="showPage('services')">Explore Services</button>
-<button class="secondary" onclick="showPage('register')">Create Account</button>
 </div>
 
 <div class="grid">
@@ -81,36 +73,6 @@ small{color:#64748b}
 <h3>Graphic Design</h3>
 <p>Posters, logos and business cards.</p>
 </div>
-</div>
-</section>
-
-<section id="register" class="hidden">
-<div class="panel">
-<h2>Create Customer Account</h2>
-<label>Full Name</label>
-<input id="regName" placeholder="Full name">
-<label>Phone Number</label>
-<input id="regPhone" placeholder="07XXXXXXXX">
-<label>Email Address</label>
-<input id="regEmail" type="email" placeholder="Email address">
-<label>Password</label>
-<input id="regPassword" type="password" placeholder="At least 8 characters">
-<button class="primary" style="width:100%" onclick="register()">Register</button>
-<p>Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
-<div id="registerMessage"></div>
-</div>
-</section>
-
-<section id="login" class="hidden">
-<div class="panel">
-<h2>Customer Login</h2>
-<label>Phone Number</label>
-<input id="loginPhone" placeholder="07XXXXXXXX">
-<label>Password</label>
-<input id="loginPassword" type="password">
-<button class="primary" style="width:100%" onclick="login()">Login</button>
-<p>New customer? <a href="#" onclick="showPage('register')">Create account</a></p>
-<div id="loginMessage"></div>
 </div>
 </section>
 
@@ -136,13 +98,11 @@ small{color:#64748b}
 <input id="orderEmail" type="email" placeholder="Your email address">
 
 <label>Instructions</label>
-<textarea id="orderInstructions" rows="4"
-placeholder="Explain what you need done"></textarea>
+<textarea id="orderInstructions" rows="4" placeholder="Explain what you need done"></textarea>
 
 <small>Never provide your M-Pesa PIN, password or OTP.</small>
 
-<button id="payButton" class="primary"
-style="width:100%;margin-top:18px" onclick="placeOrder()">
+<button id="payButton" class="primary" style="width:100%;margin-top:18px" onclick="placeOrder()">
 Place Order and Pay
 </button>
 
@@ -153,10 +113,8 @@ Place Order and Pay
 <section id="payment" class="hidden">
 <div class="panel">
 <h2>M-Pesa Payment</h2>
-<div id="paymentMessage" class="notice">
-Waiting for payment...
-</div>
-<button class="primary" onclick="checkPayment()">Check Payment Status</button>
+<div id="paymentMessage" class="notice">Waiting for payment...</div>
+<button id="checkPaymentButton" class="primary" onclick="checkPayment()">Check Payment Status</button>
 <button class="secondary" onclick="showPage('services')">Back to Services</button>
 </div>
 </section>
@@ -171,14 +129,6 @@ Waiting for payment...
 </div>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="panel">
-<h2>Customer Dashboard</h2>
-<h3 id="customerName">Welcome</h3>
-<p>Your account information.</p>
-</div>
-</section>
-
 </main>
 
 <footer>
@@ -188,182 +138,163 @@ Waiting for payment...
 </footer>
 
 <script>
-/* NEW INDEPENDENT CYBER BACKEND */
+
+// ======================================
+// DENIO TECHNOLOGIES CYBER BACKEND
+// ======================================
+
 const API = "https://denio-online-cyber-backened-1.onrender.com";
 
 let services = [];
 let selectedService = null;
 let currentPaymentId = "";
-let authToken = localStorage.getItem("cyberToken") || "";
-let customer = null;
 
-try {
- customer = JSON.parse(localStorage.getItem("cyberCustomer") || "null");
-} catch {
- customer = null;
-}
+// ======================================
+// PAGE NAVIGATION
+// ======================================
 
 function showPage(id) {
  document.querySelectorAll("main section").forEach(section => {
   section.classList.add("hidden");
  });
+
  document.getElementById(id).classList.remove("hidden");
+
  window.scrollTo(0,0);
 
- if(id === "services") loadServices();
+ if(id === "services") {
+  loadServices();
+ }
 }
+
+// ======================================
+// MESSAGES
+// ======================================
 
 function message(id,text,type="notice") {
- const el=document.getElementById(id);
- el.className=type;
- el.textContent=text;
+ const el = document.getElementById(id);
+ el.className = type;
+ el.textContent = text;
 }
 
+// ======================================
+// API REQUEST
+// ======================================
+
 async function request(path,options={}) {
- const headers={...(options.headers || {})};
 
- if(authToken) headers.Authorization="Bearer "+authToken;
-
- const response=await fetch(API+path,{
+ const response = await fetch(API + path,{
   ...options,
-  headers
+  headers:{
+   "Content-Type":"application/json",
+   ...(options.headers || {})
+  }
  });
 
- const data=await response.json().catch(()=>({}));
+ const data = await response.json().catch(()=>({}));
 
- if(!response.ok) {
-  throw new Error(data.message || "Request failed with HTTP "+response.status);
+ if(!response.ok || data.success === false) {
+  throw new Error(
+   data.message || "Request failed. Please try again."
+  );
  }
 
  return data;
 }
 
-/* REGISTRATION */
-async function register() {
- const body={
-  name:document.getElementById("regName").value.trim(),
-  phone:document.getElementById("regPhone").value.trim(),
-  email:document.getElementById("regEmail").value.trim(),
-  password:document.getElementById("regPassword").value
- };
+// ======================================
+// LOAD SERVICES
+// ======================================
 
- try {
-  const data=await request("/api/auth/register",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(body)
-  });
-
-  message("registerMessage",data.message || "Registration successful.","success");
- } catch(error) {
-  message("registerMessage",error.message,"error");
- }
-}
-
-/* LOGIN */
-async function login() {
- const body={
-  phone:document.getElementById("loginPhone").value.trim(),
-  password:document.getElementById("loginPassword").value
- };
-
- try {
-  const data=await request("/api/auth/login",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(body)
-  });
-
-  authToken=data.token;
-  customer=data.customer;
-
-  localStorage.setItem("cyberToken",authToken);
-  localStorage.setItem("cyberCustomer",JSON.stringify(customer));
-
-  document.getElementById("customerName").textContent=
-   "Welcome, "+(customer.name || "Customer");
-
-  showPage("dashboard");
- } catch(error) {
-  message("loginMessage",error.message,"error");
- }
-}
-
-function logout() {
- authToken="";
- customer=null;
- localStorage.removeItem("cyberToken");
- localStorage.removeItem("cyberCustomer");
- showPage("home");
-}
-
-/* LOAD SERVICES */
 async function loadServices() {
- const grid=document.getElementById("servicesGrid");
- grid.innerHTML="";
+
+ const grid = document.getElementById("servicesGrid");
+
+ grid.innerHTML = "";
+
  message("servicesMessage","Loading services...");
 
  try {
-  const data=await request("/api/services");
-  services=data.services || [];
+
+  const data = await request("/api/services");
+
+  services = data.services || [];
 
   if(!services.length) {
-   message("servicesMessage","No services available.");
+   message("servicesMessage","No services are currently available.");
    return;
   }
 
   message("servicesMessage","Choose a service below.");
 
-  services.forEach(service=>{
-   const card=document.createElement("div");
-   card.className="service";
+  services.forEach(service => {
 
-   const title=document.createElement("h3");
-   title.textContent=service.title;
+   const card = document.createElement("div");
+   card.className = "service";
 
-   const price=document.createElement("div");
-   price.className="price";
-   price.textContent="KSh "+Number(service.price).toLocaleString("en-KE");
+   const title = document.createElement("h3");
+   title.textContent = service.title;
 
-   const description=document.createElement("p");
-   description.textContent=service.description || "Professional cyber café service.";
+   const description = document.createElement("p");
+   description.textContent = service.description || "Professional cyber café service.";
 
-   const button=document.createElement("button");
-   button.className="primary";
-   button.textContent="Order This Service";
-   button.onclick=()=>selectService(service);
+   const price = document.createElement("div");
+   price.className = "price";
+   price.textContent =
+    "KSh " + Number(service.price).toLocaleString("en-KE");
+
+   const button = document.createElement("button");
+   button.className = "primary";
+   button.textContent = "Order This Service";
+   button.onclick = () => selectService(service);
 
    card.append(title,description,price,button);
+
    grid.appendChild(card);
+
   });
 
  } catch(error) {
-  message("servicesMessage","Unable to load services: "+error.message,"error");
+
+  message(
+   "servicesMessage",
+   "Unable to load services: " + error.message,
+   "error"
+  );
+
  }
 }
 
-/* SELECT SERVICE */
+// ======================================
+// SELECT SERVICE
+// ======================================
+
 function selectService(service) {
- selectedService=service;
 
- document.getElementById("selectedService").textContent=
-  service.title+" — KSh "+service.price;
+ selectedService = service;
 
- if(customer) {
-  document.getElementById("orderName").value=customer.name || "";
-  document.getElementById("orderPhone").value=customer.phone || "";
-  document.getElementById("orderEmail").value=customer.email || "";
- }
+ document.getElementById("selectedService").textContent =
+  service.title + " — KSh " +
+  Number(service.price).toLocaleString("en-KE");
 
  showPage("order");
 }
 
-/* NORMALIZE KENYAN PHONE */
-function normalizePhone(phone) {
- let p=phone.replace(/\D/g,"");
+// ======================================
+// NORMALIZE KENYAN PHONE
+// ======================================
 
- if(p.startsWith("0")) p="254"+p.substring(1);
- if(p.startsWith("7") || p.startsWith("1")) p="254"+p;
+function normalizePhone(phone) {
+
+ let p = String(phone).replace(/\D/g,"");
+
+ if(p.startsWith("0")) {
+  p = "254" + p.substring(1);
+ }
+
+ if(p.startsWith("7") || p.startsWith("1")) {
+  p = "254" + p;
+ }
 
  if(!/^254[71]\d{8}$/.test(p)) {
   throw new Error("Enter a valid Kenyan M-Pesa number.");
@@ -372,103 +303,188 @@ function normalizePhone(phone) {
  return p;
 }
 
-/* START PAYHERO PAYMENT */
+// ======================================
+// START PAYHERO PAYMENT
+// ======================================
+
 async function placeOrder() {
+
  if(!selectedService) {
   message("orderMessage","Please select a service.","error");
   return;
  }
 
- const name=document.getElementById("orderName").value.trim();
- const phone=document.getElementById("orderPhone").value.trim();
+ const name = document.getElementById("orderName").value.trim();
+
+ const phone = document.getElementById("orderPhone").value.trim();
+
+ const email = document.getElementById("orderEmail").value.trim();
+
+ const instructions = document.getElementById("orderInstructions").value.trim();
 
  if(!name || !phone) {
-  message("orderMessage","Enter your name and M-Pesa number.","error");
+  message("orderMessage","Enter your name and M-Pesa phone number.","error");
   return;
  }
 
  let normalizedPhone;
 
  try {
-  normalizedPhone=normalizePhone(phone);
+  normalizedPhone = normalizePhone(phone);
  } catch(error) {
   message("orderMessage",error.message,"error");
   return;
  }
 
- const amount=Number(selectedService.price);
+ const amount = Number(selectedService.price);
 
- if(!Number.isFinite(amount) || amount<=0) {
-  message("orderMessage","Invalid service price.","error");
+ if(!Number.isFinite(amount) || amount <= 0) {
+  message("orderMessage","This service does not yet have a valid price. Please contact DENIO TECHNOLOGIES.","error");
   return;
  }
 
- const button=document.getElementById("payButton");
- button.disabled=true;
- button.textContent="Starting M-Pesa payment...";
+ const button = document.getElementById("payButton");
+
+ button.disabled = true;
+ button.textContent = "Starting M-Pesa payment...";
 
  try {
-  const body={
-   amount:amount,
-   phone:normalizedPhone,
-   phone_number:normalizedPhone,
-   customer_name:name,
-   external_reference:"CYBER-"+Date.now()
+
+  const body = {
+   amount: amount,
+   phone: normalizedPhone,
+   customerName: name
   };
 
-  const data=await request("/api/payments/start",{
+  const data = await request("/api/payments/start",{
    method:"POST",
-   headers:{"Content-Type":"application/json"},
    body:JSON.stringify(body)
   });
 
-  currentPaymentId=data.id || data.payment_id || data.paymentId || data.reference || data.external_reference || "";
-
-  if(!currentPaymentId) {
-   throw new Error("Payment was submitted but the backend did not return a payment ID. Check Render logs.");
+  if(!data.paymentId) {
+   throw new Error("The backend did not return a payment ID.");
   }
 
-  document.getElementById("paymentMessage").textContent=
-   "M-Pesa payment request submitted. Check your phone and enter your M-Pesa PIN only in the official M-Pesa prompt. Payment is not yet confirmed.";
+  currentPaymentId = data.paymentId;
+
+  // Retain order details temporarily for reference.
+  sessionStorage.setItem("cyberPaymentId",currentPaymentId);
+  sessionStorage.setItem("cyberService",selectedService.title);
+  sessionStorage.setItem("cyberEmail",email);
+  sessionStorage.setItem("cyberInstructions",instructions);
+
+  message(
+   "paymentMessage",
+   "M-Pesa payment request sent.\n\nService: " +
+   selectedService.title +
+   "\nAmount: KSh " + amount +
+   "\nPayment ID: " + currentPaymentId +
+   "\n\nCheck your phone and complete the M-Pesa prompt. Your payment will be confirmed after verification."
+  );
 
   showPage("payment");
 
  } catch(error) {
-  message("orderMessage","Payment could not start: "+error.message,"error");
+
+  message(
+   "orderMessage",
+   "Payment could not start: " + error.message,
+   "error"
+  );
+
  } finally {
-  button.disabled=false;
-  button.textContent="Place Order and Pay";
+
+  button.disabled = false;
+  button.textContent = "Place Order and Pay";
+
  }
 }
 
-/* CHECK PAYMENT STATUS */
+// ======================================
+// CHECK PAYMENT STATUS
+// ======================================
+
 async function checkPayment() {
+
+ if(!currentPaymentId) {
+  currentPaymentId = sessionStorage.getItem("cyberPaymentId") || "";
+ }
+
  if(!currentPaymentId) {
   message("paymentMessage","No payment ID is available.","error");
   return;
  }
 
+ const button = document.getElementById("checkPaymentButton");
+
+ button.disabled = true;
+ button.textContent = "Checking...";
+
  try {
-  const data=await request("/api/payments/"+encodeURIComponent(currentPaymentId));
 
-  const status=String(data.status || data.payment_status || "PENDING").toUpperCase();
+  const data = await request(
+   "/api/payments/" + encodeURIComponent(currentPaymentId)
+  );
 
-  if(status==="SUCCESS" || status==="COMPLETED" || status==="PAID") {
-   message("paymentMessage","PAYMENT CONFIRMED. Thank you for paying DENIO TECHNOLOGIES.","success");
-  } else if(status==="FAILED" || status==="CANCELLED") {
-   message("paymentMessage","Payment failed or was cancelled. You may try again.","error");
+  const payment = data.payment;
+
+  if(!payment) {
+   throw new Error("Payment information was not returned.");
+  }
+
+  const status = String(payment.status || "PENDING").toUpperCase();
+
+  if(status === "SUCCESS") {
+
+   message(
+    "paymentMessage",
+    "PAYMENT CONFIRMED!\n\nThank you for paying DENIO TECHNOLOGIES.\n\nPayment ID: " + payment.id +
+    "\nAmount: KSh " + payment.amount +
+    "\nReceipt: " + (payment.mpesa_receipt || "Awaiting receipt details"),
+    "success"
+   );
+
+  } else if(status === "FAILED") {
+
+   message(
+    "paymentMessage",
+    "Payment failed. Please contact DENIO TECHNOLOGIES if money was deducted.",
+    "error"
+   );
+
   } else {
-   message("paymentMessage","Payment status: "+status+". If you have not completed the M-Pesa prompt, please check your phone.");
+
+   message(
+    "paymentMessage",
+    "Payment status: " + status +
+    "\n\nIf you have not completed the M-Pesa prompt, check your phone."
+   );
+
   }
 
  } catch(error) {
-  message("paymentMessage","Unable to check payment: "+error.message,"error");
+
+  message(
+   "paymentMessage",
+   "Unable to check payment: " + error.message,
+   "error"
+  );
+
+ } finally {
+
+  button.disabled = false;
+  button.textContent = "Check Payment Status";
+
  }
 }
 
-/* TRACK PAYMENT */
+// ======================================
+// TRACK PAYMENT
+// ======================================
+
 async function trackPayment() {
- const id=document.getElementById("trackingCode").value.trim();
+
+ const id = document.getElementById("trackingCode").value.trim();
 
  if(!id) {
   message("trackingMessage","Enter your payment ID.","error");
@@ -476,25 +492,51 @@ async function trackPayment() {
  }
 
  try {
-  const data=await request("/api/payments/"+encodeURIComponent(id));
 
-  message("trackingMessage",
-   "Payment status: "+(data.status || data.payment_status || "UNKNOWN")+
-   "\nAmount: KSh "+(data.amount || "Not available"),
-   "success");
+  const data = await request(
+   "/api/payments/" + encodeURIComponent(id)
+  );
+
+  const payment = data.payment;
+
+  if(!payment) {
+   throw new Error("Payment information not found.");
+  }
+
+  const status = String(payment.status || "UNKNOWN").toUpperCase();
+
+  message(
+   "trackingMessage",
+   "Payment status: " + status +
+   "\nAmount: KSh " + payment.amount +
+   "\nPhone: " + payment.phone +
+   "\nPayment ID: " + payment.id,
+   status === "SUCCESS" ? "success" : "notice"
+  );
 
  } catch(error) {
-  message("trackingMessage",error.message,"error");
+
+  message(
+   "trackingMessage",
+   error.message,
+   "error"
+  );
+
  }
 }
 
-/* INITIAL PAGE */
-if(customer) {
- document.getElementById("customerName").textContent=
-  "Welcome, "+(customer.name || "Customer");
-}
+// ======================================
+// RESTORE CURRENT PAYMENT
+// ======================================
+
+currentPaymentId = sessionStorage.getItem("cyberPaymentId") || "";
+
+// ======================================
+// INITIAL PAGE
+// ======================================
 
 showPage("home");
+
 </script>
 
 </body>
